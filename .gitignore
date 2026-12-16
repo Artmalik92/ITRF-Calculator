@@ -1,0 +1,18 @@
+# Результаты сборки
+build/
+*.exe
+*.zip
+*.pdb
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Настройки редакторов
+.vscode/
+.vs/
+
+# Windows
+Thumbs.db
+Desktop.ini

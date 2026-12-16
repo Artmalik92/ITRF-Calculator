@@ -1,0 +1,317 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Калькулятор координат ITRF" Width="584" SizeToContent="Height"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="#F4F7FB" Foreground="#162941" FontFamily="Segoe UI" FontSize="14"
+        Language="ru-RU" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Muted" Color="#536882"/>
+    <SolidColorBrush x:Key="Blue" Color="#175DD2"/>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="#DDE5EF"/>
+    </Style>
+    <Style x:Key="Field" TargetType="Border" BasedOn="{StaticResource Card}">
+      <Setter Property="Height" Value="42"/>
+      <Setter Property="BorderBrush" Value="#BCCBDB"/>
+      <Setter Property="CornerRadius" Value="7"/>
+      <Style.Triggers>
+        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+          <Setter Property="BorderBrush" Value="{StaticResource Blue}"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Foreground" Value="#162941"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border Background="Transparent">
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Width" Value="32"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="{StaticResource Blue}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Pad" Background="{TemplateBinding Background}" CornerRadius="6">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Pad" Property="Background" Value="#E2EEFF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Pad" Property="Background" Value="#C9DFFF"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Pad" Property="Opacity" Value="0.3"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Border x:Name="Box" Width="18" Height="18" CornerRadius="4" BorderThickness="1.2" BorderBrush="#8499B2">
+                <Path x:Name="Mark" Data="M0,4 L4,8 12,0" Stroke="White" StrokeThickness="2"
+                      StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+              </Border>
+              <ContentPresenter Margin="11,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Box" Property="Background" Value="{StaticResource Blue}"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Blue}"/>
+                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Blue}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="RadioButton">
+      <Setter Property="Width" Value="46"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Segment" CornerRadius="5" Background="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Segment" Property="Background" Value="#DDE9FB"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Segment" Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="{StaticResource Blue}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="#79889B"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="Padding" Value="10,7"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Row" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#F0F5FB"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#E1EDFF"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Value" TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="HorizontalAlignment" Value="Right"/>
+      <Setter Property="FontFamily" Value="Consolas"/>
+      <Setter Property="FontSize" Value="21"/>
+    </Style>
+    <Style x:Key="Velocity" TargetType="TextBlock" BasedOn="{StaticResource Value}">
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="Foreground" Value="#354D69"/>
+    </Style>
+    <Style x:Key="Axis" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="Foreground" Value="{StaticResource Blue}"/>
+    </Style>
+    <Style x:Key="Rule" TargetType="Border">
+      <Setter Property="Height" Value="1"/>
+      <Setter Property="Background" Value="#E7ECF3"/>
+      <Setter Property="VerticalAlignment" Value="Top"/>
+    </Style>
+    <Style x:Key="Copy" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="HorizontalAlignment" Value="Right"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate>
+            <Grid Width="18" Height="18">
+              <Path x:Name="Sheets" Stroke="#3267AF" StrokeThickness="1.5" StrokeLineJoin="Round"
+                    Data="M6,6 H16 V16 H6 Z M3,12 H2 V2 H12 V3"/>
+              <Path x:Name="Done" Visibility="Hidden" Stroke="#00825A" StrokeThickness="2"
+                    StrokeLineJoin="Round" Data="M2,9 L7,14 16,4"/>
+            </Grid>
+            <DataTemplate.Triggers>
+              <DataTrigger Binding="{Binding}" Value="ok">
+                <Setter TargetName="Sheets" Property="Visibility" Value="Hidden"/>
+                <Setter TargetName="Done" Property="Visibility" Value="Visible"/>
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="Content" Value="copy"/>
+    </Style>
+  </Window.Resources>
+  <StackPanel Margin="24,20,24,24">
+    <DockPanel Margin="0,0,0,20">
+      <Border Width="38" Height="38" Background="{StaticResource Blue}" CornerRadius="10">
+        <Canvas Width="26" Height="26">
+          <Ellipse Canvas.Top="2" Canvas.Left="2" Width="22" Height="22" Stroke="White" StrokeThickness="1.5"/>
+          <Ellipse Canvas.Top="2" Canvas.Left="8" Width="10" Height="22" Stroke="White" StrokeThickness="1.3"/>
+          <Path Data="M2,13 H24 M4,7 Q13,11 22,7 M4,19 Q13,15 22,19" Stroke="White" StrokeThickness="1.2"/>
+          <Ellipse Canvas.Top="1" Canvas.Left="16" Width="8" Height="8" Fill="#6BF1DB" Stroke="{StaticResource Blue}" StrokeThickness="1.5"/>
+        </Canvas>
+      </Border>
+      <TextBlock Name="Frame" Text="ITRF2020" Margin="12,0,0,1" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      <TextBlock Text="Эпоха 2020.0" Foreground="{StaticResource Muted}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+    </DockPanel>
+    <Grid Name="Inputs">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition Width="185"/>
+      </Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Text="Станция IGS" Style="{StaticResource Label}" Margin="0,0,0,7"/>
+        <Border Style="{StaticResource Field}" Name="StationField">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Name="ShowList" Margin="0,0,4,0" ToolTip="Список станций" AutomationProperties.Name="Список станций">
+              <Path Data="M0,0 L5,5 10,0" Stroke="#49637F" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+            </Button>
+            <Path Margin="13,0,9,0" VerticalAlignment="Center" Stroke="#607994" StrokeThickness="1.6"
+                  Data="M13,7 A6,6 0 1 1 1,7 A6,6 0 1 1 13,7 M11,11 L16,16"/>
+            <Grid>
+              <TextBlock Name="StationHint" Text="Код или название" Foreground="#6C8098" VerticalAlignment="Center" Margin="2,0" IsHitTestVisible="False"/>
+              <TextBox Name="Search" AutomationProperties.Name="Станция IGS" MaxLength="64"/>
+            </Grid>
+          </DockPanel>
+        </Border>
+        <Popup Name="Suggestions" Placement="Bottom" PlacementTarget="{Binding ElementName=StationField}"
+               VerticalOffset="3" StaysOpen="False" AllowsTransparency="True">
+          <Border Width="{Binding ActualWidth, ElementName=StationField}" Padding="4" Style="{StaticResource Card}" BorderBrush="#ACBED4">
+            <ListBox Name="Stations" MaxHeight="240" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.CanContentScroll="True" VirtualizingStackPanel.IsVirtualizing="True">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <DockPanel>
+                    <TextBlock Text="{Binding Code}" FontWeight="SemiBold" Foreground="{StaticResource Blue}" Width="60"/>
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" Foreground="#233E5D"/>
+                  </DockPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+        </Popup>
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <DockPanel Margin="0,0,0,7">
+          <TextBlock Text="Дата" Style="{StaticResource Label}"/>
+          <TextBlock Text="00:00 UTC" HorizontalAlignment="Right" Foreground="{StaticResource Muted}" FontSize="13"/>
+        </DockPanel>
+        <Border Style="{StaticResource Field}" Name="DateField">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Name="ShowCalendar" Margin="0,0,4,0" ToolTip="Календарь" AutomationProperties.Name="Календарь">
+              <Path Stroke="#315D96" StrokeThickness="1.5" StrokeLineJoin="Round"
+                    Data="M1,4 H17 V18 H1 Z M1,8 H17 M5,1 V6 M13,1 V6"/>
+            </Button>
+            <TextBox Name="Date" Margin="11,0,0,0" AutomationProperties.Name="Дата" ToolTip="ДД.ММ.ГГГГ" MaxLength="12"/>
+          </DockPanel>
+        </Border>
+        <Popup Name="Dates" PlacementTarget="{Binding ElementName=DateField}" Placement="Bottom"
+               HorizontalOffset="-10" VerticalOffset="3" StaysOpen="False" AllowsTransparency="True">
+          <Border Style="{StaticResource Card}" Padding="5">
+            <Calendar Name="Days" FirstDayOfWeek="Monday" Language="ru-RU"/>
+          </Border>
+        </Popup>
+      </StackPanel>
+    </Grid>
+    <Border Name="Options" Style="{StaticResource Card}" Margin="0,18,0,18" Padding="16,1">
+      <StackPanel>
+        <Grid Height="50">
+          <CheckBox Name="Psd" HorizontalAlignment="Left" Content="Постсейсмические смещения" IsChecked="True"/>
+          <TextBlock Name="Status" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="13" Foreground="{StaticResource Muted}"/>
+        </Grid>
+        <Border Style="{StaticResource Rule}"/>
+        <Grid Height="50">
+          <CheckBox Name="Seasonal" HorizontalAlignment="Left" Content="Сезонные колебания"/>
+          <Border Background="#EAF0F7" Height="30" HorizontalAlignment="Right" CornerRadius="7" Padding="2">
+            <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsChecked, ElementName=Seasonal}">
+              <RadioButton Name="CM" Content="CM" IsChecked="True" ToolTip="Центр масс"/>
+              <RadioButton Name="CF" Content="CF" ToolTip="Центр фигуры"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </Border>
+    <Border Style="{StaticResource Card}" Padding="16,0,20,2">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="32"/><ColumnDefinition Width="203"/><ColumnDefinition Width="48"/><ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="42"/><RowDefinition Height="54"/><RowDefinition Height="54"/><RowDefinition Height="54"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Ось" Style="{StaticResource Label}" HorizontalAlignment="Center"/>
+        <TextBlock Grid.Column="1" Text="Координата, м" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
+        <TextBlock Grid.Column="3" Text="Скорость, м/год" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
+        <Border Grid.Row="1" Grid.ColumnSpan="4" Style="{StaticResource Rule}"/>
+        <Border Grid.Row="2" Grid.ColumnSpan="4" Style="{StaticResource Rule}"/>
+        <Border Grid.Row="3" Grid.ColumnSpan="4" Style="{StaticResource Rule}"/>
+        <TextBlock Grid.Row="1" Text="X" Style="{StaticResource Axis}"/>
+        <TextBlock Grid.Row="2" Text="Y" Style="{StaticResource Axis}"/>
+        <TextBlock Grid.Row="3" Text="Z" Style="{StaticResource Axis}"/>
+        <TextBlock Grid.Row="1" Grid.Column="1" Name="X" Style="{StaticResource Value}"/>
+        <TextBlock Grid.Row="2" Grid.Column="1" Name="Y" Style="{StaticResource Value}"/>
+        <TextBlock Grid.Row="3" Grid.Column="1" Name="Z" Style="{StaticResource Value}"/>
+        <Button Grid.Row="1" Grid.Column="2" Name="CopyX" Style="{StaticResource Copy}" ToolTip="Скопировать X" AutomationProperties.Name="Скопировать X"/>
+        <Button Grid.Row="2" Grid.Column="2" Name="CopyY" Style="{StaticResource Copy}" ToolTip="Скопировать Y" AutomationProperties.Name="Скопировать Y"/>
+        <Button Grid.Row="3" Grid.Column="2" Name="CopyZ" Style="{StaticResource Copy}" ToolTip="Скопировать Z" AutomationProperties.Name="Скопировать Z"/>
+        <TextBlock Grid.Row="1" Grid.Column="3" Name="VX" Style="{StaticResource Velocity}"/>
+        <TextBlock Grid.Row="2" Grid.Column="3" Name="VY" Style="{StaticResource Velocity}"/>
+        <TextBlock Grid.Row="3" Grid.Column="3" Name="VZ" Style="{StaticResource Velocity}"/>
+      </Grid>
+    </Border>
+    <TextBlock Name="Error" Margin="2,10,2,0" Foreground="#A73426" TextWrapping="Wrap" Visibility="Collapsed"/>
+  </StackPanel>
+</Window>
