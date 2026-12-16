@@ -1,5 +1,9 @@
 # Калькулятор координат ITRF2020 для Windows
 
+## Disclaimer
+
+При разработке программы использовался ИИ / AI was used in the development of this software.
+
 ## Использование через ITRF.exe
 
 ![alt text](image.png)
